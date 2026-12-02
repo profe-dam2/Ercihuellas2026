@@ -96,7 +96,7 @@
                        NavigationStarted="Navegacion_iniciada"
                        Source="{Binding Url}"/>
         <Image Grid.Column="1" x:Name="ImagenInicio" 
-               Source="avares://Ercihuellas/Assets/avalonia-logo.ico"
+               Source="avares://Ercihuellas/Assets/huellas.png"
                Stretch="UniformToFill"/>
     </Grid>
 
