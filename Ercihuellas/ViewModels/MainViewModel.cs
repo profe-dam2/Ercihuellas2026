@@ -2,6 +2,7 @@ using System.Threading.Tasks;
 using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Ercihuellas.Models;
 using Ercihuellas.Services;
 
 namespace Ercihuellas.ViewModels;
@@ -14,11 +15,13 @@ public partial class MainViewModel : ViewModelBase
     private N8NService _n8nService = new();
 
     [ObservableProperty] private AvaloniaList<string> _listaRazas = new();
+    [ObservableProperty] private AvaloniaList<Animal> _listaAnimales = new();
     
     [RelayCommand]
     private async Task ObtenerRazas()
     {
         ListaRazas = await _n8nService.ObtenerRazas();
+        ListaAnimales = await _n8nService.ObtenerAnimales();
     }
     
     [RelayCommand]

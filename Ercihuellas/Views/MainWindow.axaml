@@ -61,6 +61,7 @@
                             Path=Text}"
                     />
                     <Separator Width="200" Margin="10"/>
+                    <ComboBox ItemsSource="{Binding ListaAnimales}"/>
                     <CalendarDatePicker
                         Width="240"
                         HorizontalAlignment="Center"

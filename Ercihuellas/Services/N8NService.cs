@@ -2,6 +2,7 @@ using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
 using Avalonia.Collections;
+using Ercihuellas.Models;
 
 namespace Ercihuellas.Services;
 
@@ -13,5 +14,11 @@ public class N8NService
     {
         using HttpClient cliente = new();
         return await cliente.GetFromJsonAsync<AvaloniaList<string>>(url + "/razas");
+    }
+    
+    public async Task<AvaloniaList<Animal>> ObtenerAnimales()
+    {
+        using HttpClient cliente = new();
+        return await cliente.GetFromJsonAsync<AvaloniaList<Animal>>(url + "/animales");
     }
 }
