@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -16,6 +17,8 @@ public partial class MainViewModel : ViewModelBase
 
     [ObservableProperty] private AvaloniaList<string> _listaRazas = new();
     [ObservableProperty] private AvaloniaList<Animal> _listaAnimales = new();
+    [ObservableProperty] private DateTime _fechaDesde = DateTime.Today;
+    [ObservableProperty] private DateTime _fechaHasta = DateTime.Today;
     
     [RelayCommand]
     private async Task ObtenerRazas()
@@ -29,6 +32,13 @@ public partial class MainViewModel : ViewModelBase
     {
         Url = _host + "/animales/" + species;
     }
+
+    [RelayCommand]
+    private void ConsultarFechas()
+    {
+        Url = _host + $"/animales_fechas/{FechaDesde:yyyy-MM-dd}/{FechaHasta:yyyy-MM-dd}" ;
+    }
+    
     
     [RelayCommand]
     private void ConsultarRazas(object raza)
